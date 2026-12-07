@@ -1,0 +1,55 @@
+# Shared settings; each task YAML owns an explicit pipeline.
+# Paper-stated constants are separated from engineering defaults below.
+seed: 42
+models:
+  captioner:
+    model: Qwen/Qwen3-VL-32B-Instruct
+    base_url: http://127.0.0.1:8000/v1
+    api_key: ""
+    max_tokens: 1024
+    timeout: 600
+    retries: 2
+  inspector:
+    model: Qwen/Qwen3-VL-235B-A3B-Instruct
+    base_url: http://127.0.0.1:8001/v1
+    api_key: ""
+    max_tokens: 1024
+    timeout: 600
+    retries: 2
+  detector:
+    model: IDEA-Research/grounding-dino-base
+    device: cuda
+    # Engineering defaults inherited from the original code, not paper claims.
+    box_threshold: 0.35
+    text_threshold: 0.25
+  depth:
+    model: depth-anything/Depth-Anything-V2-Small-hf
+    device: cuda
+  clip:
+    model: ViT-H-14
+    pretrained: laion2b_s32b_b79k
+    device: cuda
+settings:
+  # Explicit paper / supplement settings:
+  bbox_min_area: 10000
+  bbox_min_aspect: 0.3333333333333333
+  bbox_max_aspect: 3.0
+  frequent_categories: [sky, tree, window, table, floor]
+  category_keep_ratio: 0.1
+  iou_threshold: 0.8
+  perspective_hint_fraction: 0.25
+  # Depth uses full-box median/P90(-raw), without erosion or gap heuristics.
+  # Left/right uses strict center order. Overlap has no rejection threshold.
+  # Engineering defaults; freely configurable, not experimentally claimed:
+  duplicate_box_iou: 0.9
+  phash_hamming_threshold: 4
+  max_rank_objects: 4
+  max_qa_per_image: 0  # 0 = all eligible generated QAs; cap for resource control.
+  image_quality:
+    min_short_side: 448
+    min_aspect: 0.3333333333333333
+    max_aspect: 3.0
+    laplacian_variance_min: 30.0
+    exposure_tail_bins: 5
+    underexposed_ratio_max: 0.35
+    overexposed_ratio_max: 0.35

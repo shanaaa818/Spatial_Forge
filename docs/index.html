@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="SpatialForge transforms open-world 2D images into structured supervision for 3D-aware spatial reasoning. Explore the method, six spatial tasks, and SpatialForge-10M.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="SpatialForge — 3D-Aware Spatial Reasoning">
+  <meta property="og:description" content="10 million spatial QA pairs. 2.8 million images. Six complementary tasks.">
+  <meta property="og:type" content="website">
+  <title>SpatialForge | 3D-Aware Spatial Reasoning from 2D Images</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="site-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title">SpatialForge</h1>
+      <p class="paper-title">Bootstrapping 3D-Aware Spatial Reasoning<br class="desktop-break"> from Open-World 2D Images</p>
+      <p class="authors"><span class="author-name">Zishan Liu<sup>1,2</sup>,</span> <span class="author-name">Ruoxi Zang<sup>2</sup>,</span> <span class="author-name">Yanglin Zhang<sup>2</sup>,</span> <span class="author-name">Wei Liu<sup>2</sup>,</span> <span class="author-name">Yin Zhang<sup>2</sup>,</span> <br> <span class="author-name">Jian Yao<sup>2</sup>,</span> <span class="author-name">Jiayin Zheng<sup>2,†</sup>,</span> <span class="author-name">Zhengzhe Liu<sup>1,†</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup> Lingnan University</span><span><sup>2</sup> XPENG Robotics</span><span class="corresponding">† Corresponding authors</span></p>
+      <div class="hero-actions">
+        <a class="button button-primary" data-resource="huggingface" href="https://huggingface.co/datasets/shana643/SpatialForge/tree/main/SpatialForge_relationship" target="_blank" rel="noopener noreferrer"><img src="assets/huggingface.png" width="22" height="22" alt="">SpatialForge-10M</a>
+        <a class="button button-light" data-resource="github" href="#resources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.08c-3.12.68-3.78-1.32-3.78-1.32-.51-1.29-1.24-1.64-1.24-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1 1.65 1.81 3.25.9.1-.72.39-1.21.71-1.49-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.15-3.03-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15A10.7 10.7 0 0 1 12 6.12c.95 0 1.9.13 2.8.38 2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.15 1.8 1.15 3.03 0 4.33-2.64 5.28-5.15 5.56.41.35.77 1.03.77 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span data-github-label>Code on GitHub</span><span aria-hidden="true">↗</span></a>
+        <a class="text-action" data-resource="paper" href="#abstract">Abstract</a>
+      </div>
+    </section>
+
+    <section id="abstract" class="intro section soft-section">
+      <div class="wrap prose">
+        <h2>Abstract</h2>
+        <p>Recent advancements in Large Vision-Language Models (VLMs) have demonstrated exceptional semantic understanding, yet these models consistently struggle with spatial reasoning, often failing at fundamental geometric tasks such as depth ordering and precise coordinate grounding. Recent efforts introduce spatial supervision from scene-centric datasets (e.g., multi-view scans or indoor video), but are constrained by the limited number of underlying scenes. As a result, the scale and diversity of such data remain significantly smaller than those of web-scale 2D image collections. To address this limitation, we propose <strong>SpatialForge</strong>, a scalable data synthesis pipeline that transforms in-the-wild 2D images into spatial reasoning supervision. Our approach decomposes spatial reasoning into perception and relation, and constructs structured supervision signals covering depth, layout, and viewpoint-dependent reasoning, with automatic verification to ensure data quality. Based on this pipeline, we build <strong>SpatialForge-10M</strong>, a large-scale dataset containing 10 million spatial QA pairs. Extensive experiments across multiple spatial reasoning benchmarks demonstrate that training on SpatialForge-10M significantly improves the spatial reasoning ability of standard VLMs, highlighting the effectiveness of scaling 2D data for 3D-aware spatial reasoning.</p>
+      </div>
+    </section>
+
+    <section id="explore" class="explore section">
+      <div class="wrap"><div class="section-heading"><h2>Dataset: SpatialForge-10M</h2><p>10 million spatial QA pairs · 2.8 million open-world images · 6 task families</p></div>
+      <figure class="taxonomy-figure">
+        <button class="figure-zoom" data-lightbox="assets/dataset-overview.webp" data-caption="SpatialForge-10M: task taxonomy, examples, and data-source distribution" aria-label="Enlarge task taxonomy and data distribution figure">
+          <img src="assets/dataset-overview.webp" width="1388" height="590" alt="SpatialForge-10M taxonomy: spatial perception comprises grounding, referring and counting; spatial relation comprises near–far, left–right and perspective. Pie charts show task and data-source distributions.">
+          <span class="zoom-hint">View full figure ↗</span>
+        </button>
+        <figcaption>Overview of the six task families and the distributions of task types and data sources.</figcaption>
+      </figure>
+      <div class="taxonomy-groups">
+        <div class="taxonomy-group perception-group"><h3>Spatial Perception</h3><p>Grounding <span>,</span> Referring <span>,</span> Counting</p></div>
+        <div class="taxonomy-group relation-group"><h3>Spatial Relation</h3><p>Near–Far <span>,</span> Left–Right <span>,</span> Perspective</p></div>
+      </div>
+      <div class="examples-heading"><h3>Explore the tasks</h3><p>Select a task to see an example.</p></div>
+      <div class="task-tabs" role="tablist" aria-label="Spatial task examples">
+        <button role="tab" id="tab-grounding" aria-controls="task-panel" aria-selected="true" data-task="grounding">Grounding</button><button role="tab" id="tab-referring" aria-controls="task-panel" aria-selected="false" tabindex="-1" data-task="referring">Referring</button><button role="tab" id="tab-counting" aria-controls="task-panel" aria-selected="false" tabindex="-1" data-task="counting">Counting</button><button role="tab" id="tab-near_far" aria-controls="task-panel" aria-selected="false" tabindex="-1" data-task="near_far">Near–Far</button><button role="tab" id="tab-left_right" aria-controls="task-panel" aria-selected="false" tabindex="-1" data-task="left_right">Left–Right</button><button role="tab" id="tab-perspective" aria-controls="task-panel" aria-selected="false" tabindex="-1" data-task="perspective">Perspective</button>
+      </div>
+      <div class="task-panel" id="task-panel" role="tabpanel" aria-labelledby="tab-grounding" tabindex="0">
+        <div class="task-image"><img id="task-image" src="assets/grounding.webp" alt="Grounding example: a glass of orange juice inside a green bounding box" width="1045" height="695"><span class="image-note">EXAMPLE FROM THE PAPER</span></div>
+        <div class="task-copy"><span class="level-badge" id="task-level">01 / SPATIAL PERCEPTION</span><h3 id="task-title">Find the right object.</h3><p id="task-description">Connect a natural-language description to a precise region in the image.</p><div class="qa"><div class="qa-label">QUESTION</div><p id="task-question">Find the cup in top-left, transparent glass, curved rim, containing orange liquid, medium size, partially visible.Output the bounding box.</p><button id="answer-toggle" class="answer-toggle" aria-expanded="false" aria-controls="task-answer">Reveal answer <span aria-hidden="true">+</span></button><div id="task-answer" class="answer" hidden>&lt;box&gt;(178,122),(344,501)&lt;/box&gt;</div></div><p class="example-disclaimer">Illustrative paper examples, not live model predictions.</p></div>
+      </div></div>
+    </section>
+
+    <section id="method" class="wrap section">
+      <div class="section-heading"><h2>Data Pipeline</h2></div>
+      <figure class="figure-card"><button class="figure-zoom" data-lightbox="assets/pipeline.webp" data-caption="The four-stage SpatialForge data synthesis pipeline" aria-label="Enlarge pipeline figure"><img src="assets/pipeline.webp" alt="SpatialForge pipeline: image filtering, object-level preprocessing, spatial task generation, and quality inspection" width="1938" height="1302"><span class="zoom-hint">View full figure ↗</span></button></figure>
+    </section>
+
+    <section id="results" class="results section"><div class="wrap">
+      <div class="section-heading"><h2>Experiments</h2><p>SpatialForge-2B on six spatial reasoning benchmarks</p></div>
+      <div class="main-table-wrap" role="region" aria-label="Main benchmark comparison table, horizontally scrollable" tabindex="0">
+        <table id="main-results-table" class="main-results-table">
+          <caption>Comparison with proprietary, general-purpose, and specialized spatial models.</caption>
+          <thead>
+            <tr><th scope="col" rowspan="2">Model</th><th scope="col" rowspan="2">RefCOCO</th><th scope="col" rowspan="2">CV-Bench</th><th scope="col" rowspan="2">SPAR</th><th scope="col" rowspan="2">SpaCE10</th><th scope="colgroup" colspan="2">OmniSpatial</th><th scope="col" rowspan="2">MindCube</th></tr>
+            <tr><th scope="col">Persp.</th><th scope="col">Avg.</th></tr>
+          </thead>
+          <tbody>
+            <tr class="table-group"><th colspan="8" scope="rowgroup">Proprietary Models</th></tr>
+            <tr><th scope="row">Gemini-2.0-Flash-Thinking</th><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>34.3</td><td>47.4</td><td>44.0</td><td>47.1</td></tr>
+            <tr><th scope="row">GPT-4o</th><td>87.0</td><td>75.4</td><td>38.1</td><td>58.3</td><td>51.7</td><td>47.8</td><td>44.4</td></tr>
+            <tr><th scope="row">Claude-3.7-Sonnet</th><td>&mdash;</td><td>&mdash;</td><td>21.8</td><td>46.0</td><td>48.3</td><td>47.5</td><td>43.7</td></tr>
+            <tr class="table-group"><th colspan="8" scope="rowgroup">Open-Source General Models</th></tr>
+            <tr><th scope="row">LLaVA-OneVision-7B</th><td>&mdash;</td><td>58.3</td><td>31.2</td><td><strong>45.2</strong></td><td>40.2</td><td>35.7</td><td><strong>47.4</strong></td></tr>
+            <tr><th scope="row">Qwen2.5-VL-3B</th><td>83.7</td><td>70.6</td><td>24.6</td><td>31.7</td><td>41.2</td><td><u>40.3</u></td><td>33.2</td></tr>
+            <tr><th scope="row">Qwen2.5-VL-7B</th><td><strong>85.7</strong></td><td><u>79.0</u></td><td>33.1</td><td>37.4</td><td><u>45.0</u></td><td>39.2</td><td>38.8</td></tr>
+            <tr class="table-group"><th colspan="8" scope="rowgroup">Open-Source Specialized Models</th></tr>
+            <tr><th scope="row">SpaceQwen2.5-VL-3B</th><td>82.1</td><td>57.8</td><td>36.9</td><td>32.0</td><td><strong>47.4</strong></td><td><u>40.3</u></td><td>33.3</td></tr>
+            <tr><th scope="row">SpatialLadder-3B</th><td>30.8</td><td>73.7</td><td>34.4</td><td>27.1</td><td>27.5</td><td>26.9</td><td>32.5</td></tr>
+            <tr><th scope="row">SpaceR-7B</th><td><u>85.3</u></td><td>43.2</td><td>37.6</td><td>33.3</td><td>32.1</td><td>30.3</td><td>37.9</td></tr>
+            <tr><th scope="row">SpaceMantis-8B</th><td>15.7</td><td>60.9</td><td><u>41.0</u></td><td>26.3</td><td>42.3</td><td>36.4</td><td>22.8</td></tr>
+            <tr class="table-group"><th colspan="8" scope="rowgroup">Our Model</th></tr>
+            <tr class="baseline-row"><th scope="row">Qwen3-VL-2B</th><td>84.5</td><td>78.6</td><td>36.5</td><td>35.6</td><td>41.2</td><td>35.7</td><td>32.2</td></tr>
+            <tr class="ours-row"><th scope="row"><strong>SpatialForge-2B</strong></th><td><u>85.3</u></td><td><strong>79.7</strong></td><td><strong>50.6</strong></td><td><u>38.0</u></td><td>44.2</td><td><strong>43.1</strong></td><td><u>42.3</u></td></tr>
+            <tr class="gain-row"><th scope="row"><em>Improvement</em></th><td><em>+0.8</em></td><td><em>+1.1</em></td><td><em>+14.1</em></td><td><em>+2.4</em></td><td><em>+3.0</em></td><td><em>+7.4</em></td><td><em>+10.1</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note"><strong>Bold</strong> and <u>underline</u> indicate the best and second-best results among open-source models, respectively, as marked in the paper. Improvements are absolute gains over Qwen3-VL-2B. &mdash; indicates an unreported result.</p>
+    </div></section>
+
+    <section id="resources" class="wrap section resources">
+      <h2>BibTeX</h2>
+      <div class="citation-block"><div class="citation-code"><button id="copy-citation" aria-label="Copy BibTeX citation">Copy BibTeX</button><pre id="citation">@misc{liu_spatialforge,
+  title  = {SpatialForge: Bootstrapping 3D-Aware Spatial
+            Reasoning from Open-World 2D Images},
+  author = {Liu, Zishan and Zang, Ruoxi and Zhang, Yanglin
+            and Liu, Wei and Zhang, Yin and Yao, Jian
+            and Zheng, Jiayin and Liu, Zhengzhe},
+  year   = {2026},
+  note   = {Accepted at AAAI 2027}
+}</pre></div></div></section>
+  </main>
+  <footer>
+    <p>SpatialForge</p>
+    <p class="layout-credit">Layout inspired by <a href="https://peiwensun2000.github.io/mm2km/" target="_blank" rel="noopener noreferrer">SpaceVista</a>.</p>
+  </footer>
+  <a class="back-to-top" href="#main" aria-label="Back to top">↑</a>
+  <dialog id="image-dialog" aria-label="Expanded research figure"><button id="close-dialog" aria-label="Close expanded figure">×</button><img id="dialog-image" alt=""><p id="dialog-caption"></p></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

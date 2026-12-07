@@ -1,0 +1,4 @@
+# Pure pipeline tests do not download or load model weights.
+numpy>=1.26,<3
+Pillow>=10,<13
+PyYAML>=6,<7

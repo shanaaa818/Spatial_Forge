@@ -1,0 +1,12 @@
+# Optional shared pass. Use its result with any task and --start-at generate;
+# near_far needs --start-at depth, perspective needs --start-at orientation.
+extends: common.yaml
+task: preprocess
+pipeline:
+  - stage: image_filter
+  - stage: deduplicate
+  - stage: semantic_filter
+  - stage: global_caption
+  - stage: detect
+  - stage: bbox_filter
+  - stage: region_caption
