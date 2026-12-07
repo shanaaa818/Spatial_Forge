@@ -32,7 +32,7 @@ This repository provides a modular implementation of the data synthesis pipeline
 
 ![Question and answer examples for the six SpatialForge tasks](docs/assets/task-examples.webp)
 
-Download the available data from [Hugging Face](https://huggingface.co/datasets/shana643/SpatialForge/tree/main/SpatialForge_relationship). Datasets and model weights are not included in this code repository.
+Download the available data from [Hugging Face](https://huggingface.co/datasets/shana643/SpatialForge/tree/main/SpatialForge_relationship). 
 
 ## Data pipeline
 
@@ -148,4 +148,4 @@ The original code in this repository is licensed under [Apache-2.0](LICENSE). Th
 
 ## Acknowledgments
 
-The pipeline builds on Qwen-VL, CLIP, Grounding DINO, and Depth Anything V2. Model weights and source images remain subject to their respective terms. The project-page layout was inspired by [SpaceVista](https://peiwensun2000.github.io/mm2km/); bundled fonts retain their license files.
+The pipeline builds on Qwen-VL, CLIP, Grounding DINO, and Depth Anything V2. 
