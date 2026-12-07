@@ -134,11 +134,11 @@ docs/                    Project page and paper figures
 ## Citation
 
 ```bibtex
-@misc{liu2026spatialforge,
-  title  = {SpatialForge: Bootstrapping 3D-Aware Spatial Reasoning from Open-World 2D Images},
-  author = {Liu, Zishan and Zang, Ruoxi and Zhang, Yanglin and Liu, Wei and Zhang, Yin and Yao, Jian and Zheng, Jiayin and Liu, Zhengzhe},
-  year   = {2026},
-  note   = {Accepted at AAAI 2027}
+@article{liu2026spatialforge,
+  title={SpatialForge: Bootstrapping 3D-Aware Spatial Reasoning from Open-World 2D Images},
+  author={Liu, Zishan and Zang, Ruoxi and Zhang, Yanglin and Liu, Wei and Zhang, Yin and Yao, Jian and Zheng, Jiayin and Liu, Zhengzhe},
+  journal={arXiv preprint arXiv:2605.11462},
+  year={2026}
 }
 ```
 
